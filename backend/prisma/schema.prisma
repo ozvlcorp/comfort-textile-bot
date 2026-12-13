@@ -28,9 +28,6 @@ model User {
   likedProducts         LikedProduct[]
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
-
-  // MoySklad webhooks look users up by counterparty id on every event.
-  @@index([moskladCounterpartyId])
 }
 
 model LikedProduct {
@@ -62,7 +59,6 @@ model Reminder {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([dueAt])
-  @@index([userId])
 }
 
 model DraftOrder {
